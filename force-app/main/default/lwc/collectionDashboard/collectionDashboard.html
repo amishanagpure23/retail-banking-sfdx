@@ -1,0 +1,114 @@
+<template>
+    <lightning-card title="Collection Dashboard" icon-name="standard:dashboard">
+        <div class="slds-p-around_medium">
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_medium">
+                    Error loading collection dashboard.
+                </div>
+            </template>
+
+            <template if:true={hasData}>
+
+                <!-- Summary Cards -->
+                <div class="dashboard-grid slds-m-bottom_large">
+                    <div class="dashboard-card">
+                        <div class="card-label">Assigned Cases</div>
+                        <div class="card-value">{dashboardData.assignedCases}</div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-label">Total Overdue Amount</div>
+                        <div class="card-value">₹ {dashboardData.totalOverdueAmount}</div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-label">Today's Target</div>
+                        <div class="card-value">₹ {dashboardData.todayTarget}</div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-label">Today's Actual Collected</div>
+                        <div class="card-value">₹ {dashboardData.todayActualCollected}</div>
+                    </div>
+                </div>
+
+                <!-- DPD Breakdown -->
+                <div class="section-box slds-m-bottom_large">
+                    <h3>DPD Breakdown</h3>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card dpd-card">
+                            <div class="card-label">1 - 30 DPD</div>
+                            <div class="card-value">{dashboardData.dpd1to30}</div>
+                        </div>
+
+                        <div class="dashboard-card dpd-card">
+                            <div class="card-label">31 - 60 DPD</div>
+                            <div class="card-value">{dashboardData.dpd31to60}</div>
+                        </div>
+
+                        <div class="dashboard-card dpd-card">
+                            <div class="card-label">61 - 90 DPD</div>
+                            <div class="card-value">{dashboardData.dpd61to90}</div>
+                        </div>
+
+                        <div class="dashboard-card dpd-card">
+                            <div class="card-label">90+ DPD</div>
+                            <div class="card-value">{dashboardData.dpd90Plus}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assigned Collection Cases -->
+                <div class="section-box">
+                    <h3>Assigned Collection Cases</h3>
+
+                    <template if:true={caseList.length}>
+                        <div class="table-container">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Case Number">Case Number</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Loan Account">Loan Account</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="DPD">DPD</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Overdue Amount">Overdue Amount</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Collector">Collector</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={caseList} for:item="caseItem">
+                                        <tr key={caseItem.Id}>
+                                            <td>{caseItem.Name}</td>
+                                            <td>{caseItem.Loan_Account__r.Name}</td>
+                                            <td>{caseItem.DPD__c}</td>
+                                            <td>₹ {caseItem.Overdue_Amount__c}</td>
+                                            <td>{caseItem.Collector__r.Name}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+
+                    <template if:false={caseList.length}>
+                        <div class="slds-text-color_weak">
+                            No collection cases assigned.
+                        </div>
+                    </template>
+                </div>
+
+            </template>
+        </div>
+    </lightning-card>
+</template>

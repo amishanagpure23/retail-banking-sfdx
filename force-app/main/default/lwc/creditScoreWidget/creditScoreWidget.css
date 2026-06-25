@@ -1,0 +1,58 @@
+.header-section {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.customer-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.score-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0176d3;
+}
+
+.score-section {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.score-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #16325c;
+}
+
+.score-range {
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+.gauge-container {
+    margin: 1rem 0 1.5rem 0;
+}
+
+.section-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #d8dde6;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+
+.section-box h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.section-box ul {
+    padding-left: 1.2rem;
+    margin: 0;
+}
+
+.section-box li {
+    margin-bottom: 0.4rem;
+}

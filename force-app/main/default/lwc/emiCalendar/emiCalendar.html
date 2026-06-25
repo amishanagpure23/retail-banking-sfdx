@@ -1,0 +1,76 @@
+<template>
+    <lightning-card title="EMI Calendar" icon-name="standard:calibration">
+        <div class="slds-p-around_medium">
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_medium">
+                    Error loading EMI records.
+                </div>
+            </template>
+
+            <!-- EMI Table -->
+            <template if:true={emiList}>
+                <template if:true={emiList.length}>
+                    <div class="table-container">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="EMI Name">EMI Name</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Due Date">Due Date</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Amount">Amount</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Principal">Principal</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Interest">Interest</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Status">Status</div>
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <template for:each={emiList} for:item="emi">
+                                    <tr key={emi.Id}>
+                                        <td>
+                                            <div class="slds-truncate" title={emi.Name}>{emi.Name}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={emi.Due_Date__c}>{emi.Due_Date__c}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={emi.Amount__c}>₹ {emi.Amount__c}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={emi.Principal__c}>₹ {emi.Principal__c}</div>
+                                        </td>
+                                        <td>
+                                            <div class="slds-truncate" title={emi.Interest__c}>₹ {emi.Interest__c}</div>
+                                        </td>
+                                        <td>
+                                            <lightning-badge label={emi.Status__c} class={emi.statusClass}></lightning-badge>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <template if:false={emiList.length}>
+                    <div class="slds-text-align_center slds-text-color_weak">
+                        No EMI records found.
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

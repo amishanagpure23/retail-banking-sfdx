@@ -1,0 +1,48 @@
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.dashboard-card {
+    background: #f4f6f9;
+    border: 1px solid #d8dde6;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.card-label {
+    font-size: 0.9rem;
+    color: #5c5c5c;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #16325c;
+}
+
+.section-box {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #d8dde6;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.section-box h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.dpd-card {
+    background: #f9fafb;
+}

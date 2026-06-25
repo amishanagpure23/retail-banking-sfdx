@@ -1,0 +1,52 @@
+<template>
+    <lightning-card title="Credit Score Widget" icon-name="standard:scan_card">
+        <div class="slds-p-around_medium">
+
+            <template if:true={customer}>
+                <!-- Customer Name -->
+                <div class="header-section">
+                    <h2 class="customer-name">{customer.Name}</h2>
+                    <p class="score-label">{scoreLabel}</p>
+                </div>
+
+                <!-- Credit Score -->
+                <div class="score-section">
+                    <div class="score-number">{creditScore}</div>
+                    <div class="score-range">Out of 900</div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="gauge-container">
+                    <lightning-progress-bar value={progressValue} size="large"></lightning-progress-bar>
+                </div>
+
+                <!-- Factors -->
+                <div class="section-box">
+                    <h3>Factors Affecting Score</h3>
+                    <ul>
+                        <template for:each={factors} for:item="factor">
+                            <li key={factor}>{factor}</li>
+                        </template>
+                    </ul>
+                </div>
+
+                <!-- Tips -->
+                <div class="section-box">
+                    <h3>Improvement Tips</h3>
+                    <ul>
+                        <template for:each={tips} for:item="tip">
+                            <li key={tip}>{tip}</li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    Error loading credit score details.
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
